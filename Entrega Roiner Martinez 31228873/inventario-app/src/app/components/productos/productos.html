@@ -1,0 +1,51 @@
+<h2>Gestión de Productos</h2>
+
+<!-- Formulario de creación / edición -->
+<form (ngSubmit)="guardar()" class="formulario">
+  <h3>{{ editando ? 'Editar producto' : 'Nuevo producto' }}</h3>
+
+  <input type="text" [(ngModel)]="productoActual.nombre" name="nombre" placeholder="Nombre" required>
+  <input type="text" [(ngModel)]="productoActual.descripcion" name="descripcion" placeholder="Descripción">
+  <input type="number" [(ngModel)]="productoActual.precio" name="precio" placeholder="Precio" step="0.01" required>
+  <input type="number" [(ngModel)]="productoActual.stock_actual" name="stock_actual" placeholder="Stock inicial">
+
+  <select [(ngModel)]="productoActual.categoria_id" name="categoria_id" required>
+    <option [value]="0" disabled>Selecciona categoría</option>
+    <option *ngFor="let c of categorias" [value]="c.id">{{ c.nombre }}</option>
+  </select>
+
+  <select [(ngModel)]="productoActual.proveedor_id" name="proveedor_id" required>
+    <option [value]="0" disabled>Selecciona proveedor</option>
+    <option *ngFor="let p of proveedores" [value]="p.id">{{ p.nombre }}</option>
+  </select>
+
+  <button type="submit">{{ editando ? 'Actualizar' : 'Crear' }}</button>
+  <button type="button" *ngIf="editando" (click)="cancelar()">Cancelar</button>
+</form>
+
+<!-- Tabla de productos -->
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Precio</th>
+      <th>Stock</th>
+      <th>Categoría</th>
+      <th>Proveedor</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of productos">
+      <td>{{ p.nombre }}</td>
+      <td>{{ p.precio | currency }}</td>
+      <td>{{ p.stock_actual }}</td>
+      <td>{{ p.categoria_nombre }}</td>
+      <td>{{ p.proveedor_nombre }}</td>
+      <td>
+        <button (click)="editar(p)">Editar</button>
+        <button (click)="eliminar(p.id!)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

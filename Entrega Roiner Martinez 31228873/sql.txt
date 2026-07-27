@@ -1,0 +1,37 @@
+CREATE DATABASE inventario_db;
+
+-- Conéctate a inventario_db antes de correr lo siguiente
+
+CREATE TYPE tipo_movimiento AS ENUM ('entrada', 'salida');
+
+CREATE TABLE categoria (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion VARCHAR(255)
+);
+
+CREATE TABLE proveedor (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    contacto VARCHAR(100),
+    telefono VARCHAR(20)
+);
+
+CREATE TABLE producto (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion VARCHAR(255),
+    precio DECIMAL(10,2) NOT NULL,
+    stock_actual INT NOT NULL DEFAULT 0,
+    categoria_id INT REFERENCES categoria(id),
+    proveedor_id INT REFERENCES proveedor(id)
+);
+
+CREATE TABLE movimiento_inventario (
+    id SERIAL PRIMARY KEY,
+    producto_id INT NOT NULL REFERENCES producto(id),
+    tipo tipo_movimiento NOT NULL,
+    cantidad INT NOT NULL,
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    motivo VARCHAR(255)
+);

@@ -1,0 +1,43 @@
+<h2>Movimientos de Inventario</h2>
+
+<form (ngSubmit)="registrar()" class="formulario">
+  <h3>Registrar movimiento</h3>
+
+  <select [(ngModel)]="movimientoActual.producto_id" name="producto_id" required>
+    <option [value]="0" disabled>Selecciona producto</option>
+    <option *ngFor="let p of productos" [value]="p.id">{{ p.nombre }} (stock: {{ p.stock_actual }})</option>
+  </select>
+
+  <select [(ngModel)]="movimientoActual.tipo" name="tipo" required>
+    <option value="entrada">Entrada</option>
+    <option value="salida">Salida</option>
+  </select>
+
+  <input type="number" [(ngModel)]="movimientoActual.cantidad" name="cantidad" placeholder="Cantidad" min="1" required>
+  <input type="text" [(ngModel)]="movimientoActual.motivo" name="motivo" placeholder="Motivo">
+
+  <button type="submit">Registrar</button>
+
+  <p *ngIf="mensajeError" class="error">{{ mensajeError }}</p>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>Producto</th>
+      <th>Tipo</th>
+      <th>Cantidad</th>
+      <th>Motivo</th>
+      <th>Fecha</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let m of movimientos">
+      <td>{{ m.producto_nombre }}</td>
+      <td>{{ m.tipo }}</td>
+      <td>{{ m.cantidad }}</td>
+      <td>{{ m.motivo }}</td>
+      <td>{{ m.fecha | date:'short' }}</td>
+    </tr>
+  </tbody>
+</table>
